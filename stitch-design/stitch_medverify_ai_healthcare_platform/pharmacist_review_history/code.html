@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacist Review History — MedVerify Clinical</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769AA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#003257',
+        'primary-hover': '#0261A2',
+        'primary-border': '#D1E4FF',
+        'secondary': '#19A7A0',
+        'on-secondary': '#00201E',
+        'secondary-dark': '#006A65',
+        'on-secondary-dark': '#FFFFFF',
+        'secondary-container': '#E6FAF8',
+        'on-secondary-container': '#003734',
+        'surface': '#F5F9FC',
+        'on-surface': '#172B4D',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#172B4D',
+        'surface-subtle': '#EBF1FC',
+        'on-surface-muted': '#4C5E83',
+        'on-surface-subtle': '#5D6E92',
+        'outline': '#C1C7D2',
+        'outline-subtle': '#DDE3EE',
+        'success': '#16A36A',
+        'on-success': '#002111',
+        'success-dark': '#006D44',
+        'on-success-dark': '#FFFFFF',
+        'success-container': '#E7F8F0',
+        'on-success-container': '#005232',
+        'success-border': '#80FAB9',
+        'warning': '#E9A23B',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFF5E6',
+        'on-warning-container': '#643F00',
+        'warning-border': '#FFDDB6',
+        'error': '#DC5353',
+        'on-error': '#3D0005',
+        'error-dark': '#AD3034',
+        'on-error-dark': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8B171F',
+        'error-border': '#FFB3AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Pharmacist Sidebar Shell -->
+  <aside class="hidden md:flex w-64 shrink-0 bg-surface-card border-r border-outline-subtle min-h-[1024px] flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <a href="../pharmacist-dashboard/PharmacistDashboard.html" class="flex items-center gap-gutter-sm px-2 pt-2">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#1769AA"></rect>
+          <path d="M15.5 9.5H20.5V15.5H26.5V20.5H20.5V26.5H15.5V20.5H9.5V15.5H15.5V9.5Z" stroke="#FFFFFF" stroke-width="1.5"></path>
+          <circle cx="26" cy="26" r="7" fill="#19A7A0" stroke="#FFFFFF" stroke-width="1.5"></circle>
+          <path d="M23 26L25 28L29.5 23.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <div>
+          <span class="font-title text-title-md text-on-surface block leading-tight">MedVerify</span>
+          <span class="font-label text-label-sm text-secondary-dark">Pharmacist Portal</span>
+        </div>
+      </a>
+      <nav class="flex flex-col gap-1" aria-label="Pharmacist Navigation">
+        <a href="../pharmacist-dashboard/PharmacistDashboard.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md text-on-surface-muted hover:bg-surface-subtle font-label text-label-md">
+          <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="../pharmacist-review-details/PharmacistReviewDetails.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md text-on-surface-muted hover:bg-surface-subtle font-label text-label-md">
+          <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Pending Reviews</span>
+        </a>
+        <a href="../pharmacist-dashboard/PharmacistDashboard.html#requests" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md text-on-surface-muted hover:bg-surface-subtle font-label text-label-md">
+          <i data-lucide="list-checks" class="w-4 h-4" aria-hidden="true"></i>
+          <span>All Requests</span>
+        </a>
+        <a href="../pharmacist-review-history/PharmacistReviewHistory.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md bg-primary-container text-primary font-label text-label-md">
+          <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Completed Reviews</span>
+        </a>
+      </nav>
+    </div>
+    <div class="pt-gutter-md border-t border-outline-subtle flex flex-col gap-gutter-sm">
+      <div class="flex items-center gap-2.5 px-2">
+        <img src="images/image_1.png" alt="Dr. Ananya Sharma" class="w-9 h-9 rounded-full object-cover border border-outline-subtle">
+        <div class="min-w-0">
+          <p class="font-label text-label-md text-on-surface truncate">Dr. Ananya Sharma</p>
+          <p class="font-mono text-label-sm text-on-surface-muted">KSPC-48291</p>
+        </div>
+      </div>
+      <a href="../pharmacist-login/PharmacistLogin.html" class="flex items-center gap-2 px-3 py-2 rounded-md text-error-dark hover:bg-error-container font-label text-label-md">
+        <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface-card border-b border-outline-subtle h-16 px-gutter-lg flex items-center justify-between">
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Timestamped Review History</h1>
+      <a href="../pharmacist-dashboard/PharmacistDashboard.html" class="text-primary font-label text-label-md hover:underline">Back to Dashboard</a>
+    </header>
+
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-md">
+      <article class="bg-surface-card rounded-xl border border-outline-subtle p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-mono-md text-on-surface-muted">MV-REQ-904</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Confirmed Mismatch</span>
+          </div>
+          <span class="font-mono text-label-sm text-on-surface-muted tabular-nums">30 Dec 2026 • 09:20 AM</span>
+        </div>
+        <h2 class="font-title text-title-lg text-on-surface">Ramesh Rao — Paracetamol (Rx 500 mg vs Pack 650 mg)</h2>
+        <p class="font-body text-body-md text-on-surface-muted">
+          <strong>Dr. Ananya Sharma:</strong> Confirmed strength mismatch. Patient advised in Kannada to exchange 650 mg strip for prescribed 500 mg tablets.
+        </p>
+      </article>
+
+      <article class="bg-surface-card rounded-xl border border-outline-subtle p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-mono-md text-on-surface-muted">MV-REQ-881</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Confirmed Match</span>
+          </div>
+          <span class="font-mono text-label-sm text-on-surface-muted tabular-nums">28 Dec 2026 • 04:15 PM</span>
+        </div>
+        <h2 class="font-title text-title-lg text-on-surface">Ramesh Rao — Metformin 500 mg Tablet</h2>
+        <p class="font-body text-body-md text-on-surface-muted">
+          <strong>Dr. Ananya Sharma:</strong> Prescription and package details match. Cleared for patient reminder schedule.
+        </p>
+      </article>
+    </main>
+  </div>
+
+
+
+</body></html>

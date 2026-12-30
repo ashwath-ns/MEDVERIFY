@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Login — MedVerify</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769AA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#003257',
+        'primary-hover': '#0261A2',
+        'primary-border': '#D1E4FF',
+        'secondary': '#19A7A0',
+        'on-secondary': '#00201E',
+        'secondary-dark': '#006A65',
+        'on-secondary-dark': '#FFFFFF',
+        'secondary-container': '#E6FAF8',
+        'on-secondary-container': '#003734',
+        'surface': '#F5F9FC',
+        'on-surface': '#172B4D',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#172B4D',
+        'surface-subtle': '#EBF1FC',
+        'on-surface-muted': '#4C5E83',
+        'on-surface-subtle': '#5D6E92',
+        'outline': '#C1C7D2',
+        'outline-subtle': '#DDE3EE',
+        'success': '#16A36A',
+        'on-success': '#002111',
+        'success-dark': '#006D44',
+        'on-success-dark': '#FFFFFF',
+        'success-container': '#E7F8F0',
+        'on-success-container': '#005232',
+        'success-border': '#80FAB9',
+        'warning': '#E9A23B',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFF5E6',
+        'on-warning-container': '#643F00',
+        'warning-border': '#FFDDB6',
+        'error': '#DC5353',
+        'on-error': '#3D0005',
+        'error-dark': '#AD3034',
+        'on-error-dark': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8B171F',
+        'error-border': '#FFB3AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="bg-surface-card border-b border-outline-subtle">
+    <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between">
+      <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#1769AA"></rect>
+          <path d="M15.5 9.5H20.5V15.5H26.5V20.5H20.5V26.5H15.5V20.5H9.5V15.5H15.5V9.5Z" stroke="#FFFFFF" stroke-width="1.5"></path>
+          <circle cx="26" cy="26" r="7" fill="#19A7A0" stroke="#FFFFFF" stroke-width="1.5"></circle>
+          <path d="M23 26L25 28L29.5 23.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">MedVerify</span>
+      </a>
+      <a href="../pharmacist-login/PharmacistLogin.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-secondary-container text-on-secondary-container font-label text-label-md hover:opacity-90">
+        <i data-lucide="stethoscope" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-design-text-token="label-md">Pharmacist Login</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-gutter-md py-section">
+    <div class="w-full max-w-md bg-surface-card rounded-xl border border-outline-subtle p-gutter-xl shadow-md">
+      <!-- Login View -->
+      <div id="view-login" class="flex flex-col gap-gutter-lg">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm mb-gutter-sm">
+            <i data-lucide="user" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm">Patient Portal</span>
+          </span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Welcome back</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Sign in to view your prescriptions, reminders, and medicine checks.</p>
+        </div>
+
+        <form onsubmit="event.preventDefault();" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Phone number or email</span>
+            <input type="text" required value="+91 98452 11234" placeholder="Enter phone or email" class="w-full px-gutter-md py-3 rounded-md bg-surface-card text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</span>
+              <button type="button" onclick="showView(&#39;forgot&#39;)" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline cursor-pointer">Forgot password?</button>
+            </div>
+            <input type="password" required value="••••••••" autocomplete="current-password" class="w-full px-gutter-md py-3 rounded-md bg-surface-card text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 font-body text-body-md">
+          </label>
+
+          <a href="../patient-dashboard/PatientDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors shadow-sm text-center block">
+            <span data-design-text-token="label-lg">Sign In to Patient Dashboard</span>
+          </a>
+        </form>
+
+        <div class="pt-gutter-md border-t border-outline-subtle text-center">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            New to MedVerify? <a href="../patient-registration/PatientRegistration.html" class="text-primary font-semibold hover:underline">Create an account</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Forgot Password View -->
+      <div id="view-forgot" hidden class="flex flex-col gap-gutter-lg">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Reset your password</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Enter your registered phone number or email to receive a verification code.</p>
+        </div>
+        <form onsubmit="event.preventDefault(); showView(&#39;reset&#39;);" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Phone number or email</span>
+            <input type="text" required value="+91 98452 11234" class="w-full px-gutter-md py-3 rounded-md bg-surface-card text-on-surface border border-outline focus:border-primary font-body text-body-md">
+          </label>
+          <button type="submit" class="w-full py-3.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">Send Verification Code</button>
+          <button type="button" onclick="showView(&#39;login&#39;)" class="w-full py-2.5 rounded-md text-on-surface-muted hover:bg-surface-subtle font-label text-label-md cursor-pointer">Back to Login</button>
+        </form>
+      </div>
+
+      <!-- Password Reset View -->
+      <div id="view-reset" hidden class="flex flex-col gap-gutter-lg">
+        <div class="p-3 rounded-md bg-success-container text-on-success-container border border-success-border flex items-center gap-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Verification code sent to +91 98452 11234.</span>
+        </div>
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Set new password</h2>
+        <form onsubmit="event.preventDefault(); showView(&#39;login&#39;);" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">6-digit code</span>
+            <input type="text" required value="482910" class="w-full px-gutter-md py-3 rounded-md bg-surface-card text-on-surface border border-outline font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">New password</span>
+            <input type="password" required value="••••••••" class="w-full px-gutter-md py-3 rounded-md bg-surface-card text-on-surface border border-outline font-body text-body-md">
+          </label>
+          <button type="submit" class="w-full py-3.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">Save New Password</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-gutter-md text-center text-on-surface-muted font-body text-body-sm">
+    Your medical records are encrypted and private.
+  </footer>
+
+  <script>
+    function showView(name) {
+      document.getElementById('view-login').hidden = name !== 'login';
+      document.getElementById('view-forgot').hidden = name !== 'forgot';
+      document.getElementById('view-reset').hidden = name !== 'reset';
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicine Extraction Results — MedVerify</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769AA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#003257',
+        'primary-hover': '#0261A2',
+        'primary-border': '#D1E4FF',
+        'secondary': '#19A7A0',
+        'on-secondary': '#00201E',
+        'secondary-dark': '#006A65',
+        'on-secondary-dark': '#FFFFFF',
+        'secondary-container': '#E6FAF8',
+        'on-secondary-container': '#003734',
+        'surface': '#F5F9FC',
+        'on-surface': '#172B4D',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#172B4D',
+        'surface-subtle': '#EBF1FC',
+        'on-surface-muted': '#4C5E83',
+        'on-surface-subtle': '#5D6E92',
+        'outline': '#C1C7D2',
+        'outline-subtle': '#DDE3EE',
+        'success': '#16A36A',
+        'on-success': '#002111',
+        'success-dark': '#006D44',
+        'on-success-dark': '#FFFFFF',
+        'success-container': '#E7F8F0',
+        'on-success-container': '#005232',
+        'success-border': '#80FAB9',
+        'warning': '#E9A23B',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFF5E6',
+        'on-warning-container': '#643F00',
+        'warning-border': '#FFDDB6',
+        'error': '#DC5353',
+        'on-error': '#3D0005',
+        'error-dark': '#AD3034',
+        'on-error-dark': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8B171F',
+        'error-border': '#FFB3AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Patient Header Shell -->
+  <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-subtle">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../patient-dashboard/PatientDashboard.html" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#1769AA"></rect>
+            <path d="M15.5 9.5H20.5V15.5H26.5V20.5H20.5V26.5H15.5V20.5H9.5V15.5H15.5V9.5Z" stroke="#FFFFFF" stroke-width="1.5"></path>
+            <circle cx="26" cy="26" r="7" fill="#19A7A0" stroke="#FFFFFF" stroke-width="1.5"></circle>
+            <path d="M23 26L25 28L29.5 23.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">MedVerify</span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-gutter-sm" aria-label="Patient Navigation">
+          <a href="../patient-dashboard/PatientDashboard.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">Dashboard</a>
+          <a href="../prescription-scanner/PrescriptionScanner.html" class="px-3 py-2 rounded-md bg-primary-container text-primary font-label text-label-md">Scan</a>
+          <a href="../ai-verification-comparison/AiVerificationComparison.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">Verify</a>
+          <a href="../medicine-reminders/MedicineReminders.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">Reminders</a>
+          <a href="../voice-assistant/VoiceAssistant.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">Voice Assistant</a>
+          <a href="../prescription-history/PrescriptionHistory.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">History</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <select aria-label="Language" class="px-3 py-1.5 rounded-md border border-outline-subtle bg-surface text-on-surface font-label text-label-sm">
+          <option>English</option>
+          <option selected>ಕನ್ನಡ (Kannada)</option>
+          <option>हिन्दी (Hindi)</option>
+        </select>
+        <a href="../medicine-information/MedicineInformation.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-subtle text-on-surface-muted hover:text-primary">
+          <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <a href="../patient-profile/PatientProfile.html" class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full hover:bg-surface-subtle">
+          <img src="images/image_1.png" alt="Ramesh Rao" class="w-8 h-8 rounded-full object-cover border border-outline-subtle">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface hidden sm:inline">Ramesh Rao</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+          Medicine Extraction Results
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+          Confirm the details read from your medicine package before comparing with your prescription.
+        </p>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm self-start">
+        <i data-lucide="cpu" class="w-4 h-4 text-secondary-dark" aria-hidden="true"></i>
+        <span>AI-Extracted Package Details</span>
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <div class="lg:col-span-4 bg-surface-card rounded-xl border border-outline-subtle p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Scanned Medicine Package</p>
+        <img src="images/image_2.png" alt="Scanned medicine package" class="w-full h-64 object-cover rounded-lg border border-outline-subtle">
+        <a href="../medicine-package-scanner/MedicinePackageScanner.html" class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-md border border-outline-subtle bg-surface text-on-surface hover:border-primary font-label text-label-md">
+          <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Rescan Package</span>
+        </a>
+      </div>
+
+      <form onsubmit="event.preventDefault();" class="lg:col-span-8 bg-surface-card rounded-xl border border-outline-subtle p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Medicine name</span>
+            <input type="text" value="Paracetamol" class="w-full px-gutter-md py-3 rounded-md bg-surface-card text-on-surface border border-outline focus:border-primary font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Strength</span>
+            <input type="text" value="650 mg" class="w-full px-gutter-md py-3 rounded-md bg-surface-card text-on-surface border border-outline focus:border-primary font-mono text-mono-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Dosage form</span>
+            <input type="text" value="Tablet" class="w-full px-gutter-md py-3 rounded-md bg-surface-card text-on-surface border border-outline focus:border-primary font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Manufacturer</span>
+            <input type="text" value="Apex Lifesciences Pvt. Ltd." class="w-full px-gutter-md py-3 rounded-md bg-surface-card text-on-surface border border-outline focus:border-primary font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Batch number (if readable)</span>
+            <input type="text" value="PCM-2409A" class="w-full px-gutter-md py-3 rounded-md bg-surface-card text-on-surface border border-outline focus:border-primary font-mono text-mono-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Expiry date (if readable)</span>
+            <input type="text" value="08/2028" class="w-full px-gutter-md py-3 rounded-md bg-surface-card text-on-surface border border-outline focus:border-primary font-mono text-mono-md">
+          </label>
+        </div>
+
+        <div class="p-3 rounded-md bg-primary-container text-on-primary-container border border-primary-border flex items-start gap-2">
+          <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-primary" aria-hidden="true"></i>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">If any field is unreadable or damaged on your strip, leave it blank or consult your pharmacist.</span>
+        </div>
+
+        <div class="flex justify-end pt-gutter-sm border-t border-outline-subtle">
+          <a href="../ai-verification-comparison/AiVerificationComparison.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-gutter-xl py-3.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shadow-sm">
+            <span>Continue to Verification</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+
+
+</body></html>

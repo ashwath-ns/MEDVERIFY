@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understand Your Medicine — MedVerify</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769AA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#003257',
+        'primary-hover': '#0261A2',
+        'primary-border': '#D1E4FF',
+        'secondary': '#19A7A0',
+        'on-secondary': '#00201E',
+        'secondary-dark': '#006A65',
+        'on-secondary-dark': '#FFFFFF',
+        'secondary-container': '#E6FAF8',
+        'on-secondary-container': '#003734',
+        'surface': '#F5F9FC',
+        'on-surface': '#172B4D',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#172B4D',
+        'surface-subtle': '#EBF1FC',
+        'on-surface-muted': '#4C5E83',
+        'on-surface-subtle': '#5D6E92',
+        'outline': '#C1C7D2',
+        'outline-subtle': '#DDE3EE',
+        'success': '#16A36A',
+        'on-success': '#002111',
+        'success-dark': '#006D44',
+        'on-success-dark': '#FFFFFF',
+        'success-container': '#E7F8F0',
+        'on-success-container': '#005232',
+        'success-border': '#80FAB9',
+        'warning': '#E9A23B',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFF5E6',
+        'on-warning-container': '#643F00',
+        'warning-border': '#FFDDB6',
+        'error': '#DC5353',
+        'on-error': '#3D0005',
+        'error-dark': '#AD3034',
+        'on-error-dark': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8B171F',
+        'error-border': '#FFB3AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Patient Header Shell -->
+  <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-subtle">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../patient-dashboard/PatientDashboard.html" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#1769AA"></rect>
+            <path d="M15.5 9.5H20.5V15.5H26.5V20.5H20.5V26.5H15.5V20.5H9.5V15.5H15.5V9.5Z" stroke="#FFFFFF" stroke-width="1.5"></path>
+            <circle cx="26" cy="26" r="7" fill="#19A7A0" stroke="#FFFFFF" stroke-width="1.5"></circle>
+            <path d="M23 26L25 28L29.5 23.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">MedVerify</span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-gutter-sm" aria-label="Patient Navigation">
+          <a href="../patient-dashboard/PatientDashboard.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">Dashboard</a>
+          <a href="../prescription-scanner/PrescriptionScanner.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">Scan</a>
+          <a href="../ai-verification-comparison/AiVerificationComparison.html" class="px-3 py-2 rounded-md bg-primary-container text-primary font-label text-label-md">Verify</a>
+          <a href="../medicine-reminders/MedicineReminders.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">Reminders</a>
+          <a href="../voice-assistant/VoiceAssistant.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">Voice Assistant</a>
+          <a href="../prescription-history/PrescriptionHistory.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">History</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <select aria-label="Language" onchange="switchLang(this.value)" class="px-3 py-1.5 rounded-md border border-outline-subtle bg-surface text-on-surface font-label text-label-sm">
+          <option value="en">English</option>
+          <option value="kn" selected>ಕನ್ನಡ (Kannada)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+        </select>
+        <a href="../medicine-information/MedicineInformation.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-subtle text-on-surface-muted hover:text-primary">
+          <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+        </a>
+        <a href="../patient-profile/PatientProfile.html" class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full hover:bg-surface-subtle">
+          <img src="images/image_1.png" alt="Ramesh Rao" class="w-8 h-8 rounded-full object-cover border border-outline-subtle">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface hidden sm:inline">Ramesh Rao</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <div>
+        <a href="../ai-verification-comparison/AiVerificationComparison.html" class="inline-flex items-center gap-1.5 text-primary font-label text-label-md hover:underline mb-2">
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Back to Verification</span>
+        </a>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+          Understand Your Medicine
+        </h1>
+      </div>
+
+      <!-- Language Selector Pills -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" onclick="switchLang(&#39;kn&#39;)" id="pill-kn" class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm cursor-pointer">ಕನ್ನಡ</button>
+        <button type="button" onclick="switchLang(&#39;hi&#39;)" id="pill-hi" class="px-3 py-1.5 rounded-full bg-surface-card border border-outline-subtle text-on-surface font-label text-label-sm cursor-pointer">हिन्दी</button>
+        <button type="button" onclick="switchLang(&#39;en&#39;)" id="pill-en" class="px-3 py-1.5 rounded-full bg-surface-card border border-outline-subtle text-on-surface font-label text-label-sm cursor-pointer">English</button>
+        <a href="../language-selection/LanguageSelection.html" class="px-3 py-1.5 rounded-full bg-surface-subtle text-primary font-label text-label-sm hover:underline">Change Language</a>
+      </div>
+    </div>
+
+    <!-- Audio Playback Controls -->
+    <section id="audio" class="bg-primary-container border border-primary-border rounded-xl p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="volume-2" class="w-6 h-6" aria-hidden="true"></i>
+        </div>
+        <div>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container">Audio Explanation</p>
+          <p id="audio-status" data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">Ready to read aloud in ಕನ್ನಡ (Kannada)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="setAudio(&#39;Playing audio explanation...&#39;)" class="inline-flex items-center gap-1.5 px-gutter-md py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">
+          <i data-lucide="play" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Listen</span>
+        </button>
+        <button type="button" onclick="setAudio(&#39;Paused&#39;)" class="inline-flex items-center gap-1.5 px-gutter-md py-2.5 rounded-md bg-surface-card text-on-surface border border-outline-subtle font-label text-label-md cursor-pointer">
+          <i data-lucide="pause" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Pause</span>
+        </button>
+        <button type="button" onclick="setAudio(&#39;Replaying from start...&#39;)" class="inline-flex items-center gap-1.5 px-gutter-md py-2.5 rounded-md bg-surface-card text-on-surface border border-outline-subtle font-label text-label-md cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Replay</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Explanation Card -->
+    <article class="bg-surface-card rounded-xl border border-outline-subtle p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline-subtle">
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Medicine Name (Preserved)</p>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Paracetamol (500 mg vs 650 mg)</h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container border border-warning-border font-label text-label-sm">
+          <i data-lucide="alert-triangle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Strength Difference</span>
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-lg bg-warning-container border border-warning-border">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container mb-1">Important Warning</p>
+          <p id="exp-warning" data-design-text-token="body-lg" class="font-body text-body-lg text-on-warning-container font-medium">
+            ಔಷಧಿಯ ಸಾಮರ್ಥ್ಯದಲ್ಲಿ ವ್ಯತ್ಯಾಸ ಕಂಡುಬಂದಿದೆ. ದಯವಿಟ್ಟು ಔಷಧಿಕಾರರನ್ನು ಸಂಪರ್ಕಿಸಿ.
+          </p>
+        </div>
+
+        <div class="p-gutter-md rounded-lg bg-surface border border-outline-subtle">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted mb-1">Extracted Prescription Instructions</p>
+          <p id="exp-instructions" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">
+            ವೈದ್ಯರ ಚೀಟಿ: Paracetamol 500 mg — 1 ಮಾತ್ರೆ, ದಿನಕ್ಕೆ 2 ಬಾರಿ ಊಟದ ನಂತರ (5 ದಿನಗಳು).
+          </p>
+        </div>
+
+        <div class="p-gutter-md rounded-lg bg-surface border border-outline-subtle">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted mb-1">Simple Medical Explanation</p>
+          <p id="exp-simple" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">
+            ನಿಮ್ಮ ವೈದ್ಯರು Paracetamol 500 mg ಬರೆದಿದ್ದಾರೆ, ಆದರೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ ಪ್ಯಾಕೆಟ್‌ನಲ್ಲಿ 650 mg ಇದೆ. ಪ್ರಮಾಣವನ್ನು ಬದಲಾಯಿಸುವ ಮೊದಲು ದಯವಿಟ್ಟು ಔಷಧಿಕಾರರೊಂದಿಗೆ ದೃಢೀಕರಿಸಿ.
+          </p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const copy = {
+      kn: {
+        status: 'Ready to read aloud in ಕನ್ನಡ (Kannada)',
+        warning: 'ಔಷಧಿಯ ಸಾಮರ್ಥ್ಯದಲ್ಲಿ ವ್ಯತ್ಯಾಸ ಕಂಡುಬಂದಿದೆ. ದಯವಿಟ್ಟು ಔಷಧಿಕಾರರನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+        instructions: 'ವೈದ್ಯರ ಚೀಟಿ: Paracetamol 500 mg — 1 ಮಾತ್ರೆ, ದಿನಕ್ಕೆ 2 ಬಾರಿ ಊಟದ ನಂತರ (5 ದಿನಗಳು).',
+        simple: 'ನಿಮ್ಮ ವೈದ್ಯರು Paracetamol 500 mg ಬರೆದಿದ್ದಾರೆ, ಆದರೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ ಪ್ಯಾಕೆಟ್‌ನಲ್ಲಿ 650 mg ಇದೆ. ಪ್ರಮಾಣವನ್ನು ಬದಲಾಯಿಸುವ ಮೊದಲು ದಯವಿಟ್ಟು ಔಷಧಿಕಾರರೊಂದಿಗೆ ದೃಢೀಕರಿಸಿ.'
+      },
+      hi: {
+        status: 'Ready to read aloud in हिन्दी (Hindi)',
+        warning: 'दवा की जानकारी में अंतर पाया गया है। कृपया फार्मासिस्ट से संपर्क करें।',
+        instructions: 'डॉक्टर का पर्चा: Paracetamol 500 mg — 1 गोली, दिन में 2 बार भोजन के बाद (5 दिन)।',
+        simple: 'आपके डॉक्टर ने Paracetamol 500 mg लिखा है, लेकिन स्कैन किए गए पैकेट पर 650 mg लिखा है। उपयोग करने से पहले कृपया फार्मासिस्ट से पुष्टि करें।'
+      },
+      en: {
+        status: 'Ready to read aloud in English',
+        warning: 'A possible difference in medicine strength was detected. Please contact your pharmacist.',
+        instructions: 'Prescription: Paracetamol 500 mg — 1 Tablet, twice daily after food for 5 days.',
+        simple: 'Your doctor prescribed Paracetamol 500 mg, while the scanned medicine package reads 650 mg. Please confirm with your pharmacist or doctor before taking it.'
+      }
+    };
+
+    function switchLang(code) {
+      const c = copy[code] || copy.en;
+      document.getElementById('audio-status').textContent = c.status;
+      document.getElementById('exp-warning').textContent = c.warning;
+      document.getElementById('exp-instructions').textContent = c.instructions;
+      document.getElementById('exp-simple').textContent = c.simple;
+      ['kn', 'hi', 'en'].forEach(k => {
+        const el = document.getElementById('pill-' + k);
+        el.className = k === code
+          ? 'px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm cursor-pointer'
+          : 'px-3 py-1.5 rounded-full bg-surface-card border border-outline-subtle text-on-surface font-label text-label-sm cursor-pointer';
+      });
+    }
+
+    function setAudio(msg) {
+      document.getElementById('audio-status').textContent = msg;
+    }
+  </script>
+
+
+</body></html>

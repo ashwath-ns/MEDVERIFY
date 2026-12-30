@@ -1,0 +1,10 @@
+Flask==3.1.0
+flask-cors==5.0.0
+python-dotenv==1.0.1
+PyMySQL==1.1.1
+PyJWT==2.10.1
+bcrypt==4.2.1
+Pillow==11.0.0
+# Optional OCR / barcode packages:
+# pytesseract==0.3.13
+# pyzbar==0.1.9

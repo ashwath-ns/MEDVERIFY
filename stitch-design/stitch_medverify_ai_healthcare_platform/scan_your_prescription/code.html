@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan Your Prescription — MedVerify</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1769AA',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#003257',
+        'primary-hover': '#0261A2',
+        'primary-border': '#D1E4FF',
+        'secondary': '#19A7A0',
+        'on-secondary': '#00201E',
+        'secondary-dark': '#006A65',
+        'on-secondary-dark': '#FFFFFF',
+        'secondary-container': '#E6FAF8',
+        'on-secondary-container': '#003734',
+        'surface': '#F5F9FC',
+        'on-surface': '#172B4D',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#172B4D',
+        'surface-subtle': '#EBF1FC',
+        'on-surface-muted': '#4C5E83',
+        'on-surface-subtle': '#5D6E92',
+        'outline': '#C1C7D2',
+        'outline-subtle': '#DDE3EE',
+        'success': '#16A36A',
+        'on-success': '#002111',
+        'success-dark': '#006D44',
+        'on-success-dark': '#FFFFFF',
+        'success-container': '#E7F8F0',
+        'on-success-container': '#005232',
+        'success-border': '#80FAB9',
+        'warning': '#E9A23B',
+        'on-warning': '#2A1800',
+        'warning-container': '#FFF5E6',
+        'on-warning-container': '#643F00',
+        'warning-border': '#FFDDB6',
+        'error': '#DC5353',
+        'on-error': '#3D0005',
+        'error-dark': '#AD3034',
+        'on-error-dark': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8B171F',
+        'error-border': '#FFB3AF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Patient Header Shell -->
+  <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-subtle">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../patient-dashboard/PatientDashboard.html" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#1769AA"></rect>
+            <path d="M15.5 9.5H20.5V15.5H26.5V20.5H20.5V26.5H15.5V20.5H9.5V15.5H15.5V9.5Z" stroke="#FFFFFF" stroke-width="1.5"></path>
+            <circle cx="26" cy="26" r="7" fill="#19A7A0" stroke="#FFFFFF" stroke-width="1.5"></circle>
+            <path d="M23 26L25 28L29.5 23.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">MedVerify</span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-gutter-sm" aria-label="Patient Navigation">
+          <a href="../patient-dashboard/PatientDashboard.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">Dashboard</a>
+          <a href="../prescription-scanner/PrescriptionScanner.html" class="px-3 py-2 rounded-md bg-primary-container text-primary font-label text-label-md">Scan</a>
+          <a href="../ai-verification-comparison/AiVerificationComparison.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">Verify</a>
+          <a href="../medicine-reminders/MedicineReminders.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">Reminders</a>
+          <a href="../voice-assistant/VoiceAssistant.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">Voice Assistant</a>
+          <a href="../prescription-history/PrescriptionHistory.html" class="px-3 py-2 rounded-md text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-md">History</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <select aria-label="Language" class="px-3 py-1.5 rounded-md border border-outline-subtle bg-surface text-on-surface font-label text-label-sm">
+          <option>English</option>
+          <option selected>ಕನ್ನಡ (Kannada)</option>
+          <option>हिन्दी (Hindi)</option>
+          <option>తెలుగు (Telugu)</option>
+          <option>தமிழ் (Tamil)</option>
+          <option>മലയാളം (Malayalam)</option>
+          <option>मराठी (Marathi)</option>
+          <option>বাংলা (Bengali)</option>
+        </select>
+        <a href="../medicine-information/MedicineInformation.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-subtle text-on-surface-muted hover:text-primary">
+          <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-error text-on-error font-label text-label-sm flex items-center justify-center">1</span>
+        </a>
+        <a href="../patient-profile/PatientProfile.html" class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full hover:bg-surface-subtle">
+          <img src="images/image_1.png" alt="Ramesh Rao" class="w-8 h-8 rounded-full object-cover border border-outline-subtle">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface hidden sm:inline">Ramesh Rao</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <div>
+        <a href="../patient-dashboard/PatientDashboard.html" class="inline-flex items-center gap-1.5 text-primary font-label text-label-md hover:underline mb-2">
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Back to Dashboard</span>
+        </a>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+          Scan Your Prescription
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted">
+          Upload a clear photo of your doctor&#39;s prescription to extract medicine details.
+        </p>
+      </div>
+      <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm self-start">
+        <i data-lucide="sparkles" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+        <span>Step 1 of 3 • Prescription OCR</span>
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Upload / Camera Dropzone -->
+      <div class="lg:col-span-7 bg-surface-card rounded-xl border border-outline-subtle p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="border-2 border-dashed border-primary/40 rounded-lg bg-surface p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-primary-container text-primary flex items-center justify-center">
+            <i data-lucide="upload-cloud" class="w-8 h-8" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-1">
+            <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Drag and drop prescription photo here</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Supported formats: JPG, PNG, PDF (Max 10 MB)</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <button type="button" onclick="startScan()" class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shadow-sm cursor-pointer">
+              <i data-lucide="upload" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Upload Prescription</span>
+            </button>
+            <button type="button" onclick="startScan()" class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-md bg-secondary-dark text-on-secondary-dark hover:opacity-95 font-label text-label-lg shadow-sm cursor-pointer">
+              <i data-lucide="camera" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Capture with Camera</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- OCR Loading State -->
+        <div id="ocr-loading" hidden class="p-gutter-md rounded-lg bg-primary-container border border-primary-border flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <i data-lucide="loader-2" class="w-5 h-5 text-primary animate-spin" aria-hidden="true"></i>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container">Reading prescription with AI OCR...</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">Extracting medicine names, strengths, and dosage instructions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-surface-subtle text-on-surface-muted">
+          <i data-lucide="info" class="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true"></i>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">
+            Tip: Place the prescription on a flat, well-lit surface. If any handwriting is unclear, MedVerify will ask you to confirm rather than guessing.
+          </p>
+        </div>
+      </div>
+
+      <!-- Image Preview & Actions -->
+      <div class="lg:col-span-5 bg-surface-card rounded-xl border border-outline-subtle p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Prescription Preview</h2>
+          <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Ready</span>
+        </div>
+
+        <img src="images/image_2.png" alt="Uploaded prescription preview" class="w-full h-72 object-cover rounded-lg border border-outline-subtle">
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="startScan()" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-2.5 rounded-md border border-outline-subtle bg-surface text-on-surface hover:border-primary font-label text-label-md cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Retake</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-2.5 rounded-md border border-error-border bg-error-container text-on-error-container font-label text-label-md cursor-pointer">
+            <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Remove</span>
+          </button>
+        </div>
+
+        <a href="../prescription-extraction-results/PrescriptionExtractionResults.html" class="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-3.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shadow-sm transition-colors">
+          <span>Extract &amp; Review Details</span>
+          <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function startScan() {
+      const loader = document.getElementById('ocr-loading');
+      loader.hidden = false;
+    }
+  </script>
+
+
+</body></html>
